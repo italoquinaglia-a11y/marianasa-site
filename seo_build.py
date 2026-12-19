@@ -208,7 +208,7 @@ header.site-nav .wrap{
   padding:14px 0;margin-bottom:24px;
   border-top:1px solid var(--border);border-bottom:1px solid var(--border);
 }
-.byline img{width:46px;height:46px;flex-shrink:0;border-radius:50%;object-fit:cover}
+.byline img{width:46px;height:46px;flex-shrink:0;border-radius:50%;object-fit:cover;object-position:center 22%}
 .byline b{display:block;font-size:15px;color:var(--fg)}
 .byline span{font-size:13px;color:var(--muted)}
 .cover-wrap{
@@ -651,7 +651,7 @@ def render_blog_post(p: dict, by_slug: dict) -> str:
   <h1>{p["title"]}</h1>
   <p class="sub">{p["desc"]}</p>
   <div class="byline">
-    <img src="/assets/mariana-sobre-CIRpS4XB.jpg" alt="Mariana Sá, arquiteta e urbanista" width="46" height="46" />
+    <img src="/assets/mariana-contato-DjjSoLk5.jpg" alt="Mariana Sá, arquiteta e urbanista" width="46" height="46" />
     <div>
       <b>Mariana Sá</b>
       <span>Arquiteta e Urbanista · +150 projetos entregues · Natal/RN, Brasil e EUA</span>
