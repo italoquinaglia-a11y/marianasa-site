@@ -212,7 +212,12 @@ def render_quiz_page() -> str:
 
     var state = {{local:"", objetivo:"", servico:"consultoria", ambiente:"", prazo:"", investimento:""}};
 
-    function scrollBottom(){{ chatEl.scrollTop = chatEl.scrollHeight; }}
+    function scrollBottom(){{
+      requestAnimationFrame(function(){{
+        chatEl.scrollTop = chatEl.scrollHeight;
+        setTimeout(function(){{ chatEl.scrollTop = chatEl.scrollHeight; }}, 80);
+      }});
+    }}
     function addMsg(html, who){{
       var div = document.createElement("div");
       div.className = "msg " + who;
