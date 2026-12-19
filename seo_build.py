@@ -426,7 +426,7 @@ def blog_header(active_blog: bool = True, cta_campaign: str = "header") -> str:
       <a class="lk lk-hide" href="/arquiteta-natal-rn/">Natal/RN</a>
       <a class="lk lk-hide" href="/arquiteta-online-eua/">EUA</a>
       <a class="{cls}" href="/blog/">Guias</a>
-      <a class="btn" href="/diagnostico?utm_source=blog&utm_medium=seo&utm_campaign={cta_campaign}">Fazer diagnóstico</a>
+      <a class="btn" href="/quiz/?utm_source=blog&utm_medium=seo&utm_campaign={cta_campaign}">Fazer diagnóstico</a>
     </nav>
   </div>
 </header>"""
@@ -445,7 +445,7 @@ def blog_footer() -> str:
         <a href="/consultoria-online/">Consultoria de Decoração Online</a>
         <a href="/arquiteta-natal-rn/">Arquiteta em Natal/RN</a>
         <a href="/arquiteta-online-eua/">Arquiteta Online nos EUA</a>
-        <a href="/diagnostico?utm_source=blog&utm_medium=seo&utm_campaign=footer">Diagnóstico online</a>
+        <a href="/quiz/?utm_source=blog&utm_medium=seo&utm_campaign=footer">Diagnóstico online</a>
       </div>
       <div>
         <h4>Navegação</h4>
@@ -510,6 +510,7 @@ def blog_page_shell(
     {FONTS_HTML}
     {gtm_head()}
     {meta_pixel_head()}
+    <script src="/js/raiox.js" defer></script>
     {jsonld_script(schema_obj)}
     <style>{BLOG_CSS}</style>
   </head>
@@ -553,7 +554,7 @@ def render_blog_index() -> str:
     <h3>Quer descobrir qual solução resolve o seu ambiente hoje?</h3>
     <p>Responda 6 perguntas rápidas no chat da Mariana Sá. Em menos de 2 minutos você descobre se o seu caso pede Consultoria de Decoração sem obra ou Projeto de Interiores — e já recebe o direcionamento para o seu espaço.</p>
     <div class="cta-actions">
-      <a class="btn btn-lg" href="/diagnostico?utm_source=blog&utm_medium=seo&utm_campaign=blog_index">Começar diagnóstico online {ARROW_SVG}</a>
+      <a class="btn btn-lg" href="/quiz/?utm_source=blog&utm_medium=seo&utm_campaign=blog_index">Começar diagnóstico online {ARROW_SVG}</a>
       <a class="btn btn-lg btn-outline" href="/">Conhecer o escritório</a>
     </div>
   </section>
@@ -611,7 +612,7 @@ def render_blog_index() -> str:
 
 
 def render_blog_post(p: dict, by_slug: dict) -> str:
-    diag_url = f'/diagnostico?utm_source=blog&utm_medium=seo&utm_campaign={p["slug"]}'
+    diag_url = f'/quiz/?utm_source=blog&utm_medium=seo&utm_campaign={p["slug"]}'
     t = p["tabela"]
     thead = "".join(f"<th>{c}</th>" for c in t["cols"])
     tbody = "".join(
@@ -836,7 +837,7 @@ def build_home_schema() -> dict:
 
 
 def render_landing_page(lp: dict, by_slug: dict) -> str:
-    diag_url = f'/diagnostico?utm_source=landing&utm_medium=seo&utm_campaign={lp["slug"]}'
+    diag_url = f'/quiz/?utm_source=landing&utm_medium=seo&utm_campaign={lp["slug"]}'
     url = f"{SITE_URL}/{lp['slug']}/"
     cover_abs = f"{SITE_URL}{lp['cover']}"
 
@@ -1078,6 +1079,7 @@ def render_spa_html(js_src: str, css_href: str, is_404: bool = False) -> str:
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     {gtm_head()}
+    <script src="/js/raiox.js" defer></script>
 
     <!-- Schema.org @graph (ProfessionalService + Person + WebSite + FAQPage) -->
     {jsonld_script(build_home_schema())}

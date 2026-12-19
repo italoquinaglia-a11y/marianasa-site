@@ -1,17 +1,14 @@
-"""Gera a página ultraleve /quiz/ (chat de 5 toques sem digitação + qualificação de prazo e investimento).
-Mantém:
-  - Rastreio completo via link Tintim oficial
-  - Meta Pixel 4834732430087891 (PageView + Lead + LeadPronto apenas para leads qualificados)
-  - GTM GTM-MCNJTSXH
-  - Telemetria para a Central (visita-decor e funil-decor)
-  - Carregamento instantâneo (~16 KB, zero bundle pesado)
+"""Gera a página ultraleve /quiz/ integrada ao Raio-X universal (/js/raiox.js) e Microsoft Clarity (zu90a8xwnv).
+Teste A/B automático 50/50:
+  - Variante 4p: 4 toques (País -> Objetivo -> Ambiente -> Prazo) SEM pergunta de investimento
+  - Variante 5p: 5 toques (País -> Objetivo -> Ambiente -> Prazo -> Faixa de investimento)
+Sem atalho "ir direto ao WhatsApp" na tela (100% passam pelo filtro).
 """
 
 SITE_URL = "https://marianasa.arq.br"
 GTM_ID = "GTM-MCNJTSXH"
 META_PIXEL_ID = "4834732430087891"
 TINTIM_URL = "https://tintim.link/whatsapp/5a9dccd9-df42-4b1f-b3a4-5c04256cd5d3/d4f36330-9a74-4cbf-a2e3-d4172e105b87"
-CENTRAL_BASE = "https://central-gestao-teste.italoquinaglia.workers.dev"
 
 
 def render_quiz_page() -> str:
@@ -21,7 +18,7 @@ def render_quiz_page() -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Diagnóstico rápido do seu ambiente | Mariana Sá — Arquitetura e Interiores</title>
-  <meta name="description" content="Responda 5 perguntas rápidas de 1 toque e descubra se o seu espaço pede Consultoria de Decoração sem obra ou Projeto de Interiores." />
+  <meta name="description" content="Responda perguntas rápidas de 1 toque e descubra se o seu espaço pede Consultoria de Decoração sem obra ou Projeto de Interiores." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#FAF7F2" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -35,6 +32,8 @@ def render_quiz_page() -> str:
   <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
   <!-- Meta Pixel -->
   <script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');</script>
+  <!-- Raio-X Universal + Microsoft Clarity -->
+  <script src="/js/raiox.js"></script>
 
   <style>
     :root{{
@@ -66,10 +65,10 @@ def render_quiz_page() -> str:
     .who span{{display:block;font-size:12.5px;color:var(--muted)}}
     .step-lbl{{font-size:12px;font-weight:600;color:var(--olive);background:#EEF3E9;padding:4px 9px;border-radius:999px;white-space:nowrap}}
     .pbar{{height:3px;background:#ECE6DD;flex-shrink:0}}
-    .pbar>div{{height:100%;width:15%;background:var(--olive);transition:width .28s ease}}
+    .pbar>div{{height:100%;width:20%;background:var(--olive);transition:width .28s ease}}
     .chat{{
       flex:1;overflow-y:auto;padding:16px 14px 20px;background:#FAF7F2;
-      display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;
+      display:flex;flex-direction:column;gap:10px;
     }}
     .msg{{
       max-width:88%;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;
@@ -119,8 +118,6 @@ def render_quiz_page() -> str:
       display:flex;align-items:center;justify-content:space-between;gap:10px;
       margin-top:10px;font-size:12px;color:var(--muted);
     }}
-    .sub-foot a{{color:var(--muted);text-decoration:underline;text-underline-offset:2px}}
-    .sub-foot a:hover{{color:var(--fg)}}
     .restart{{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}}
   </style>
 </head>
@@ -137,7 +134,7 @@ def render_quiz_page() -> str:
         <b>Atendimento Online · Arquitetura</b>
         <span>Online agora · Brasil e EUA</span>
       </div>
-      <span class="step-lbl" id="stepLbl">1 de 5</span>
+      <span class="step-lbl" id="stepLbl">1 de 4</span>
     </header>
     <div class="pbar"><div id="pFill"></div></div>
 
@@ -147,7 +144,7 @@ def render_quiz_page() -> str:
       <div class="opts" id="opts"></div>
       <div class="sub-foot">
         <span id="footHint">Leva ~20 segundos · sem digitação</span>
-        <a id="directWa" href="{TINTIM_URL}" target="_blank" rel="noopener noreferrer">Prefiro ir direto ao WhatsApp</a>
+        <span id="footRight">100% online</span>
       </div>
     </div>
   </main>
@@ -155,60 +152,32 @@ def render_quiz_page() -> str:
   <script>
   (function(){{
     var TINTIM = "{TINTIM_URL}";
-    var CENTRAL = "{CENTRAL_BASE}";
-    var qs = new URLSearchParams(window.location.search);
-    var utm = {{
-      source: qs.get("utm_source") || "",
-      medium: qs.get("utm_medium") || "",
-      campaign: qs.get("utm_campaign") || "",
-      content: qs.get("utm_content") || ""
+    var rx = window.MSRaioX || {{
+      abQuiz: "4p",
+      ctx: {{ab_dest: "quiz", utm_content: ""}},
+      sendResp: function(){{}},
+      sendFunil: function(){{}},
+      sendFim: function(){{}},
+      sendWa: function(){{}},
+      setClarityTag: function(){{}}
     }};
 
-    var vid = (function(){{
-      try {{
-        var k = "ms_quiz_vid";
-        var v = sessionStorage.getItem(k);
-        if (!v) {{
-          v = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ("v-" + Date.now() + "-" + Math.random().toString(16).slice(2));
-          sessionStorage.setItem(k, v);
-        }}
-        return v;
-      }} catch(e) {{ return "v-" + Date.now(); }}
-    }})();
+    var variant = rx.abQuiz; // "4p" ou "5p"
+    var destino = (rx.ctx && rx.ctx.ab_dest) || "quiz";
+    var adContent = (rx.ctx && rx.ctx.utm_content) || "";
+    var totalSteps = variant === "5p" ? 5 : 4;
+    var funnelName = "quiz_" + variant;
 
-    function sendCentral(path, payload){{
-      try {{
-        fetch(CENTRAL + path, {{
-          method: "POST",
-          headers: {{"Content-Type": "text/plain"}},
-          body: JSON.stringify(payload),
-          keepalive: true
-        }}).catch(function(){{}});
-      }} catch(e) {{}}
-    }}
-
-    function trackStep(step, val){{
-      sendCentral("/api/publico/visita-decor", {{v: vid, t: "resp", d: {{passo: step, valor: val}}}});
-      sendCentral("/api/publico/funil-decor", {{id: vid, f: "quiz_enxuto", e: step}});
-    }}
-
-    sendCentral("/api/publico/visita-decor", {{
-      v: vid, t: "inicio",
-      d: {{funil: "quiz_enxuto", utm_source: utm.source, utm_campaign: utm.campaign, utm_content: utm.content, w: window.innerWidth}}
-    }});
-    sendCentral("/api/publico/funil-decor", {{id: vid, f: "quiz_enxuto", e: "inicio"}});
+    rx.sendResp("ab_quiz", variant);
+    rx.sendFunil(funnelName, "abriu");
+    rx.setClarityTag("etapa_quiz", "inicio");
 
     var chatEl = document.getElementById("chat");
     var optsEl = document.getElementById("opts");
     var stepLbl = document.getElementById("stepLbl");
     var pFill = document.getElementById("pFill");
     var footHint = document.getElementById("footHint");
-    var directWa = document.getElementById("directWa");
-
-    directWa.addEventListener("click", function(){{
-      sendCentral("/api/publico/visita-decor", {{v: vid, t: "wa", d: {{origem: "atalho_direto"}}}});
-      if (typeof fbq === "function") fbq("track", "Lead");
-    }});
+    var footRight = document.getElementById("footRight");
 
     var state = {{local:"", objetivo:"", servico:"consultoria", ambiente:"", prazo:"", investimento:""}};
 
@@ -225,17 +194,15 @@ def render_quiz_page() -> str:
       chatEl.appendChild(div);
       scrollBottom();
     }}
-
     function setProgress(n){{
-      if (n <= 5) {{
-        stepLbl.textContent = n + " de 5";
-        pFill.style.width = (n * 18) + "%";
+      if (n <= totalSteps) {{
+        stepLbl.textContent = n + " de " + totalSteps;
+        pFill.style.width = Math.round((n / (totalSteps + 0.5)) * 100) + "%";
       }} else {{
         stepLbl.textContent = "Pronto!";
         pFill.style.width = "100%";
       }}
     }}
-
     function renderOptions(list, singleCol){{
       optsEl.className = singleCol ? "opts single" : "opts";
       optsEl.innerHTML = "";
@@ -249,9 +216,15 @@ def render_quiz_page() -> str:
       }});
     }}
 
+    function trackStep(step, val){{
+      rx.sendResp(step, val);
+      rx.sendFunil(funnelName, step);
+      rx.setClarityTag("etapa_quiz", step);
+    }}
+
     function askLocal(){{
       setProgress(1);
-      addMsg("Oi! Em <b>5 toques rápidos</b> eu te indico o melhor serviço para o seu espaço — sem precisar digitar nada.<br><br>Primeiro: <b>onde fica o imóvel?</b>", "bot");
+      addMsg("Oi! Em <b>" + totalSteps + " toques rápidos</b> eu te indico o melhor serviço para o seu espaço — sem precisar digitar nada.<br><br>Primeiro: <b>onde fica o imóvel?</b>", "bot");
       renderOptions([
         {{label:"🇧🇷 No Brasil", onClick:function(){{ pickLocal("Brasil"); }}}},
         {{label:"🇺🇸 Nos Estados Unidos", onClick:function(){{ pickLocal("Estados Unidos"); }}}}
@@ -303,6 +276,10 @@ def render_quiz_page() -> str:
       state.prazo = val;
       addMsg(val, "user");
       trackStep("prazo", val);
+      if (variant === "4p") {{
+        finishQuiz("");
+        return;
+      }}
       setProgress(5);
       var isUS = state.local === "Estados Unidos";
       addMsg("Última pergunta: para direcionar o plano no tamanho certo, <b>qual faixa você planeja investir nesse ambiente</b> (móveis, decoração ou reforma)?", "bot");
@@ -310,23 +287,27 @@ def render_quiz_page() -> str:
         ? ["Até US$ 1.500", "US$ 1.500 a US$ 5.000", "US$ 5.000 a US$ 15.000", "Mais de US$ 15.000", "Ainda não defini"]
         : ["Até R$ 2 mil", "R$ 2 mil a R$ 8 mil", "R$ 8 mil a R$ 20 mil", "Mais de R$ 20 mil", "Ainda não defini"];
       renderOptions(faixas.map(function(f, idx){{
-        return {{label: f, full: idx === faixas.length - 1, onClick: function(){{ finishQuiz(f); }}}};
+        return {{label: f, full: idx === faixas.length - 1, onClick: function(){{
+          addMsg(f, "user");
+          trackStep("invest", f);
+          finishQuiz(f);
+        }}}};
       }}));
     }}
 
     function finishQuiz(faixa){{
       state.investimento = faixa;
-      addMsg(faixa, "user");
-      trackStep("invest", faixa);
-      sendCentral("/api/publico/visita-decor", {{v: vid, t: "fim", d: {{tipo: "completou", servico: state.servico, local: state.local, prazo: state.prazo, invest: faixa}}}});
-      sendCentral("/api/publico/funil-decor", {{id: vid, f: "quiz_enxuto", e: "completou"}});
-      setProgress(6);
+      rx.sendFim("completou_" + variant);
+      rx.sendFunil(funnelName, "completou");
+      rx.sendFunil("lab_" + destino, "completou");
+      rx.setClarityTag("etapa_quiz", "completou");
+      setProgress(totalSteps + 1);
 
       var isProj = state.servico === "projeto";
       var isUS = state.local === "Estados Unidos";
       var isPrazoQuente = state.prazo === "Este mês" || state.prazo === "Em até 3 meses";
       var isFaixaMinima = faixa === "Até R$ 2 mil" || faixa === "Até US$ 1.500";
-      var qualificado = isPrazoQuente && !isFaixaMinima;
+      var qualificado = variant === "5p" ? (isPrazoQuente && !isFaixaMinima) : isPrazoQuente;
 
       var tituloServ = isProj ? "Projeto de Interiores Online" : "Consultoria de Decoração Online";
       var itens = isProj
@@ -351,17 +332,17 @@ def render_quiz_page() -> str:
       addMsg("Seu resumo já está pronto! Toque no botão abaixo para abrir o WhatsApp — a arquiteta explica como funciona e envia sua proposta personalizada por lá.", "bot");
       scrollBottom();
 
+      var refTag = "[ref:" + destino + "|" + variant + (adContent ? "|" + adContent : "") + "]";
       var msgLines = [
         "Oi! Fiz o diagnóstico rápido no site e quero saber da " + tituloServ + ".",
         "",
         "• Imóvel: " + state.local,
         "• Objetivo: " + state.objetivo,
         "• Ambiente: " + state.ambiente,
-        "• Prazo: " + state.prazo,
-        "• Faixa prevista no ambiente: " + state.investimento,
-        "",
-        "Como funciona e qual o investimento para o meu caso?"
+        "• Prazo: " + state.prazo
       ];
+      if (faixa) msgLines.push("• Faixa prevista no ambiente: " + faixa);
+      msgLines.push("", "Como funciona e qual o investimento para o meu caso?", refTag);
       var waUrl = TINTIM + "?text=" + encodeURIComponent(msgLines.join("\\n"));
 
       optsEl.className = "opts single";
@@ -371,24 +352,26 @@ def render_quiz_page() -> str:
         '<span>Continuar no WhatsApp com meu resumo</span></a>';
 
       footHint.innerHTML = '<button type="button" class="restart" id="btnRestart">Refazer respostas</button>';
-      directWa.style.display = "none";
+      footRight.textContent = "Resumo pronto";
 
       document.getElementById("btnRestart").onclick = function(){{
         chatEl.innerHTML = "";
-        directWa.style.display = "";
         footHint.textContent = "Leva ~20 segundos · sem digitação";
+        footRight.textContent = "100% online";
         askLocal();
       }};
 
       document.getElementById("waFinal").addEventListener("click", function(){{
-        sendCentral("/api/publico/visita-decor", {{v: vid, t: "wa", d: {{qualificado: qualificado, servico: state.servico, local: state.local, prazo: state.prazo, invest: state.investimento}}}});
-        sendCentral("/api/publico/funil-decor", {{id: vid, f: "quiz_enxuto", e: qualificado ? "wa_qualificado" : "wa_morno"}});
+        rx.sendWa();
+        rx.sendFunil(funnelName, qualificado ? "wa_qualificado" : "wa_morno");
+        rx.sendFunil("lab_" + destino, qualificado ? "wa_qualificado" : "wa_morno");
+        rx.setClarityTag("etapa_quiz", qualificado ? "wa_qualificado" : "wa_morno");
         if (typeof fbq === "function") {{
-          fbq("track", "Lead", {{content_name: tituloServ, content_category: state.local}});
+          fbq("track", "Lead", {{content_name: tituloServ, content_category: state.local, ab_variant: variant, ab_dest: destino}});
           if (qualificado) {{
             var mult = state.ambiente === "2 ou mais ambientes" ? 2 : 1;
             var baseVal = isProj ? 950 : 450;
-            fbq("trackCustom", "LeadPronto", {{value: baseVal * mult, currency: "BRL", num_items: mult}});
+            fbq("trackCustom", "LeadPronto", {{value: baseVal * mult, currency: "BRL", num_items: mult, ab_variant: variant, ab_dest: destino}});
           }}
         }}
       }});
