@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from blog_posts import DATE_LABEL, DATE_PUB, POSTS
 from landing_pages import LANDINGS
+from quiz_page import render_quiz_page
 
 ROOT = Path(__file__).parent
 SITE_URL = "https://marianasa.arq.br"
@@ -1281,10 +1282,11 @@ if __name__ == "__main__":
     for lp in LANDINGS:
         write(f"{lp['slug']}/index.html", render_landing_page(lp, by_slug))
 
-    # 4. Gerar sitemap.xml, robots.txt, llms.txt, llms-full.txt e chave pública IndexNow
+    # 4. Gerar sitemap.xml, robots.txt, llms.txt, llms-full.txt, chave IndexNow e /quiz/
     write("sitemap.xml", build_sitemap())
     write("robots.txt", build_robots_txt())
     write("llms.txt", build_llms_txt())
     write("llms-full.txt", build_llms_full_txt())
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
+    write("quiz/index.html", render_quiz_page())
 
