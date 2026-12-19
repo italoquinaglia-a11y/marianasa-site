@@ -14,8 +14,11 @@
 - **Projeto Arquitetônico:** Construção do zero em terreno com soluções técnicas e estéticas compatibilizadas com engenharia, paisagismo e orçamento controlado. Prazo médio de 60 a 120 dias.
 - **Projetos Comerciais:** Reforma e planejamento de lojas, clínicas, escritórios e restaurantes com foco em lucratividade, fluxo operacional, funcionalidade e branding. Atendimento presencial em Natal/RN ou online.
 
-## Páginas principais
+## Páginas principais e de atendimento dedicado
 - [Site oficial, portfólio e FAQ](https://marianasa.arq.br/)
+- [Consultoria de Decoração Online](https://marianasa.arq.br/consultoria-online/): Transforme sala, quarto, varanda ou escritório 100% online e sem obra. Receba guia em PDF com moodboard, layout com medidas e lista de compras com links em até 15 dias úteis.
+- [Arquitetura e Design de Interiores em Natal/RN](https://marianasa.arq.br/arquiteta-natal-rn/): Escritório da arquiteta Mariana Sá em Natal/RN. Projetos de interiores residenciais e comerciais, consultoria de decoração e projetos arquitetônicos adaptados ao litoral potiguar.
+- [Consultoria e Projeto de Interiores Online para Brasileiros nos EUA](https://marianasa.arq.br/arquiteta-online-eua/): Decoração e projetos de interiores 100% online em português para brasileiros nos Estados Unidos. Layout sob medida, aconchego brasileiro e lista de compras para lojas nos EUA.
 - [Diagnóstico rápido online do ambiente](https://marianasa.arq.br/diagnostico)
 - [Guias práticos de Arquitetura e Interiores](https://marianasa.arq.br/blog/)
 - [Versão completa da base de conhecimento para IAs (llms-full.txt)](https://marianasa.arq.br/llms-full.txt)
