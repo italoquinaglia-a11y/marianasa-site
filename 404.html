@@ -3,16 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Mariana Sá — Arquitetura e Interiores | Natal/RN</title>
-    <meta name="description" content="Arquitetura com personalidade e propósito. Consultoria de decoração, projetos de interiores, arquitetônicos e comerciais em Natal/RN e online para todo o Brasil." />
-    
-    <meta property="og:title" content="Mariana Sá — Arquitetura e Interiores" />
-    <meta property="og:description" content="Transformamos espaços em histórias. Projetos que unem estética, conforto e bem-estar." />
+
+    <title>Mariana Sá — Arquitetura e Interiores | Natal/RN e Online Brasil e EUA</title>
+    <meta name="description" content="Consultoria de decoração online sem reforma, projetos de interiores, arquitetônicos e comerciais com a arquiteta Mariana Sá. Sede em Natal/RN e atendimento 100% online para Brasil e EUA." />
+    <meta name="author" content="Mariana Sá — Arquitetura e Interiores" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#FAF7F2" />
+
+    <meta property="og:site_name" content="Mariana Sá — Arquitetura e Interiores" />
+    <meta property="og:title" content="Mariana Sá — Arquitetura e Interiores | Natal/RN e Online" />
+    <meta property="og:description" content="Consultoria de decoração online, projetos de interiores, arquitetônicos e comerciais com estética contemporânea e funcionalidade." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    
-    <link rel="canonical" href="https://marianasa.com.br" />
+    <meta property="og:url" content="https://marianasa.arq.br/" />
+    <meta property="og:image" content="https://marianasa.arq.br/assets/hero-bg-CFqURGBZ.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mariana Sá — Arquitetura e Interiores" />
+    <meta name="twitter:description" content="Consultoria de decoração online, projetos de interiores, arquitetônicos e comerciais — Natal/RN, Brasil e EUA." />
+    <meta name="twitter:image" content="https://marianasa.arq.br/assets/hero-bg-CFqURGBZ.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -25,53 +35,188 @@
     })(window,document,'script','dataLayer','GTM-MCNJTSXH');</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Meta Pixel (Facebook/Instagram) -->
-    <!-- TODO: Inserir Pixel Meta aqui -->
-    <!-- <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', 'XXXXXXXXXXXXXXXX');
-      fbq('track', 'PageView');
-    </script> -->
-
-    <!-- Schema.org LocalBusiness -->
+    <!-- Schema.org @graph (ProfessionalService + Person + WebSite + FAQPage) -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": "ProfessionalService",
+      "@id": "https://marianasa.arq.br/#escritorio",
       "name": "Mariana Sá — Arquitetura e Interiores",
-      "description": "Arquitetura com personalidade e propósito. Consultoria, projetos de interiores, arquitetônicos e comerciais. Atendimento online para todo o Brasil.",
-      "url": "https://marianasa.com.br",
+      "description": "Escritório de arquitetura e design de interiores liderado por Mariana Sá em Natal/RN, com consultoria de decoração online, projetos de interiores, projetos arquitetônicos e projetos comerciais para todo o Brasil e brasileiros nos Estados Unidos.",
+      "url": "https://marianasa.arq.br/",
+      "image": "https://marianasa.arq.br/assets/hero-bg-CFqURGBZ.jpg",
       "telephone": "+5584999009158",
       "email": "arquitetamarianasa@gmail.com",
-      "areaServed": {
-        "@type": "Country",
-        "name": "BR"
+      "founder": {
+        "@id": "https://marianasa.arq.br/#mariana"
       },
       "address": {
         "@type": "PostalAddress",
+        "addressLocality": "Natal",
+        "addressRegion": "RN",
         "addressCountry": "BR"
       },
-      "openingHours": "Mo-Fr 09:00-18:00",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Natal",
+          "addressRegion": "RN",
+          "addressCountry": "BR"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        {
+          "@type": "Country",
+          "name": "Estados Unidos"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/arquitetamarianasa"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços de Arquitetura e Interiores",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Consultoria de Decoração Online",
+              "description": "Rápida, prática e sem reforma. Você envia fotos e medidas e recebe um guia em PDF com moodboard, layout com a posição de cada peça e lista de compras com loja, medida e link de cada item, com 1 rodada de ajuste e entrega em até 15 dias úteis."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Projeto de Interiores",
+              "description": "Otimização completa de espaços residenciais já construídos com foco em estética, conforto, funcionalidade e segurança. Inclui layout, mobiliário, cores, iluminação e revestimentos, com 2 revisões e prazo médio de 30 a 60 dias."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Projeto Arquitetônico",
+              "description": "Construção do zero em terreno com soluções técnicas e estéticas compatibilizadas com engenharia, paisagismo e orçamento controlado. Prazo médio de 60 a 120 dias."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Projetos Comerciais",
+              "description": "Reforma e planejamento de lojas, clínicas, escritórios e restaurantes com foco em lucratividade, fluxo operacional, funcionalidade e branding. Atendimento presencial em Natal/RN ou online."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://marianasa.arq.br/#mariana",
+      "name": "Mariana Sá",
+      "jobTitle": "Arquiteta e Urbanista",
+      "image": "https://marianasa.arq.br/assets/mariana-sobre-CIRpS4XB.jpg",
+      "url": "https://marianasa.arq.br/",
+      "worksFor": {
+        "@id": "https://marianasa.arq.br/#escritorio"
+      },
       "sameAs": [
         "https://www.instagram.com/arquitetamarianasa"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://marianasa.arq.br/#website",
+      "url": "https://marianasa.arq.br/",
+      "name": "Mariana Sá — Arquitetura e Interiores",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://marianasa.arq.br/#escritorio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://marianasa.arq.br/#faq",
+      "url": "https://marianasa.arq.br/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A consultoria pode ser feita online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim! Realizamos consultoria 100% online para todo o Brasil e para brasileiros nos Estados Unidos. Utilizamos videochamada, fotos e plantas ou medidas aproximadas para entender seu espaço e entregar orientações completas — onde quer que você esteja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual o prazo médio de um projeto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A consultoria é entregue em até 15 dias úteis. Projetos de interiores levam de 30 a 60 dias, e projetos arquitetônicos entre 60 e 120 dias, dependendo da complexidade. Prazos são alinhados no briefing inicial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como são definidos os valores?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada projeto é único, por isso os valores são personalizados conforme metragem, complexidade e serviço escolhido. Após o briefing inicial (gratuito), enviamos uma proposta detalhada sem compromisso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que preciso enviar para começar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para uma avaliação inicial, envie fotos do ambiente, planta baixa (se tiver), medidas aproximadas e suas referências de estilo. Não se preocupe em ter tudo perfeito — orientamos você nesse processo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês atendem em qualquer cidade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim! Nosso atendimento é online para todo o Brasil e também para brasileiros nos EUA. Realizamos projetos completos à distância com a mesma qualidade. Para acompanhamento de obra presencial em Natal/RN e região, avaliamos caso a caso com visitas técnicas programadas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais as formas de pagamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabalhamos com Pix, transferência bancária e parcelamento no cartão de crédito. O pagamento é feito de forma parcelada conforme as etapas do projeto, garantindo tranquilidade para você."
+          }
+        }
+      ]
     }
+  ]
+}
     </script>
     <script type="module" crossorigin src="/assets/index-CBq0OAUw.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Duuf-rcM.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Duuf-rcM.css" />
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCNJTSXH"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCNJTSXH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"></div>
   </body>
 </html>
