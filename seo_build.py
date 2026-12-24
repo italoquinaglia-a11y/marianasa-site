@@ -513,6 +513,7 @@ def blog_page_shell(
     <script src="/js/raiox.js" defer></script>
     {jsonld_script(schema_obj)}
     <style>{BLOG_CSS}</style>
+  <script src="/js/medidor.js" defer></script>
   </head>
   <body>
     {gtm_noscript()}
@@ -1085,6 +1086,7 @@ def render_spa_html(js_src: str, css_href: str, is_404: bool = False) -> str:
     {jsonld_script(build_home_schema())}
     <script type="module" crossorigin src="{js_src}"></script>
     <link rel="stylesheet" crossorigin href="{css_href}" />
+  <script src="/js/medidor.js" defer></script>
   </head>
   <body>
     {gtm_noscript()}
