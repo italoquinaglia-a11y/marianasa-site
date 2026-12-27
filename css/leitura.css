@@ -1,0 +1,6 @@
+/* Leitura no celular (27/12/2026): cinza mais escuro, letra nunca menor que 14px, 2º botão visível.
+   Para voltar atrás: tirar o link deste arquivo no index.html. */
+:root{--muted-foreground:30 10% 33%}
+.text-xs{font-size:.875rem!important;line-height:1.25rem!important}
+[class*="text-background/40"]{color:hsl(var(--background)/.72)!important}
+button[class*="border-cream/50"]{background-color:rgb(0 0 0/.38);border-color:hsl(var(--background)/.85)}
